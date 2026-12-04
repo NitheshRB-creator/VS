@@ -1,0 +1,778 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>EduHub | Learning Dashboard</title>
+
+<style>
+
+/* GENERAL */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f4f7fc;
+    color: #25324b;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 240px;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background: #172b4d;
+    color: white;
+    padding: 25px 18px;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+    margin-bottom: 40px;
+}
+
+.logo span {
+    color: #58a6ff;
+}
+
+.sidebar a {
+    display: block;
+    color: #cbd5e1;
+    text-decoration: none;
+    padding: 14px;
+    margin-bottom: 9px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #294a78;
+    color: white;
+}
+
+/* MAIN CONTENT */
+.main {
+    margin-left: 240px;
+    padding: 30px;
+}
+
+/* TOPBAR */
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    gap: 15px;
+}
+
+.topbar h1 {
+    font-size: 27px;
+}
+
+.topbar p {
+    color: #718096;
+    margin-top: 5px;
+}
+
+.profile {
+    background: white;
+    padding: 12px 18px;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+/* STATISTICS */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: white;
+    padding: 23px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #00000008;
+    transition: 0.3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+}
+
+.stat-card p {
+    color: #718096;
+    font-size: 14px;
+}
+
+.stat-card h2 {
+    font-size: 29px;
+    margin-top: 10px;
+    color: #243b64;
+}
+
+/* SECTIONS */
+.section {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 12px #00000008;
+}
+
+.section h2 {
+    margin-bottom: 20px;
+}
+
+/* COURSE FORM */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #dce3ed;
+    border-radius: 7px;
+    font-size: 14px;
+    outline: none;
+}
+
+input:focus,
+select:focus {
+    border-color: #3978d6;
+}
+
+button {
+    background: #2855a0;
+    color: white;
+    border: none;
+    padding: 13px 22px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #193d79;
+}
+
+.add-btn {
+    margin-top: 15px;
+}
+
+/* TABLE CONTROLS */
+.table-controls {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.table-controls input {
+    max-width: 350px;
+}
+
+/* TABLE */
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+th {
+    background: #f0f4fa;
+    color: #42516a;
+    font-size: 13px;
+    text-align: left;
+}
+
+th,
+td {
+    padding: 16px 12px;
+    border-bottom: 1px solid #edf0f5;
+}
+
+td {
+    font-size: 14px;
+}
+
+tr:hover {
+    background: #f9fbff;
+}
+
+/* STATUS */
+.status {
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    background: #e7f7ed;
+    color: #21834a;
+}
+
+.status.completed {
+    background: #e0edff;
+    color: #2855a0;
+}
+
+.status.pending {
+    background: #fff3d9;
+    color: #a66a00;
+}
+
+/* PROGRESS BAR */
+.progress-container {
+    width: 110px;
+    height: 8px;
+    background: #e8edf5;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 8px;
+    appearance: none;
+    border: none;
+    display: block;
+}
+
+.progress-bar::-webkit-progress-bar {
+    background: #e8edf5;
+    border-radius: 20px;
+}
+
+.progress-bar::-webkit-progress-value {
+    background: #3978d6;
+    border-radius: 20px;
+}
+
+.progress-bar::-moz-progress-bar {
+    background: #3978d6;
+    border-radius: 20px;
+}
+
+/* NO RESULTS */
+#noResults {
+    display: none;
+    text-align: center;
+    padding: 20px;
+    color: #718096;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #8a96a8;
+    font-size: 13px;
+}
+
+/* RESPONSIVE DESIGN */
+@media(max-width: 1100px) {
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media(max-width: 900px) {
+
+    .sidebar {
+        width: 190px;
+    }
+
+    .main {
+        margin-left: 190px;
+        padding: 20px;
+    }
+
+}
+
+@media(max-width: 600px) {
+
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+    }
+
+    .sidebar a {
+        display: inline-block;
+        padding: 9px;
+    }
+
+    .logo {
+        margin-bottom: 15px;
+    }
+
+    .main {
+        margin-left: 0;
+        padding: 15px;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .table-controls {
+        flex-direction: column;
+    }
+
+    .table-controls input {
+        max-width: 100%;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+    <div class="logo">
+        Edu<span>Hub.</span>
+    </div>
+
+    <a href="#dashboard" class="active">▦ Dashboard</a>
+
+    <a href="#courses">📚 Add Courses</a>
+
+    <a href="#enrollments">👨‍🎓 Enrollments</a>
+
+</aside>
+
+
+<!-- MAIN CONTENT -->
+
+<main class="main">
+
+    <!-- TOPBAR -->
+
+    <div class="topbar" id="dashboard">
+
+        <div>
+            <h1>Dashboard</h1>
+
+            <p>
+                Welcome to your learning management system.
+            </p>
+        </div>
+
+        <div class="profile">
+            👤 Admin
+        </div>
+
+    </div>
+
+
+    <!-- STATISTICS -->
+
+    <div class="stats">
+
+        <div class="stat-card">
+
+            <p>Total Enrollments</p>
+
+            <h2>{{ enrollments|length }}</h2>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <p>Active Students</p>
+
+            <h2>
+                {{ enrollments|selectattr('Status', 'equalto', 'Active')|list|length }}
+            </h2>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <p>Completed Courses</p>
+
+            <h2>
+                {{ enrollments|selectattr('ProgressPercentage', 'equalto', 100)|list|length }}
+            </h2>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <p>Average Progress</p>
+
+            <h2>
+
+                {% if enrollments|length > 0 %}
+
+                    {{ (enrollments|sum(attribute='ProgressPercentage') / enrollments|length)|round|int }}%
+
+                {% else %}
+
+                    0%
+
+                {% endif %}
+
+            </h2>
+
+        </div>
+
+    </div>
+
+
+    <!-- ADD COURSE SECTION -->
+
+    <section class="section" id="courses">
+
+        <h2>➕ Add New Course</h2>
+
+        <p style="color:#718096; margin-bottom:20px;">
+
+            Add a new course to your EduHub platform.
+
+        </p>
+
+
+        <form action="/add_course" method="POST">
+
+            <div class="form-grid">
+
+                <input
+                    type="text"
+                    name="title"
+                    placeholder="Course Title"
+                    required
+                >
+
+
+                <input
+                    type="text"
+                    name="category"
+                    placeholder="Course Category"
+                    required
+                >
+
+
+                <input
+                    type="number"
+                    name="price"
+                    placeholder="Course Price (₹)"
+                    min="0"
+                    step="0.01"
+                    required
+                >
+
+
+                <input
+                    type="number"
+                    name="instructor_id"
+                    placeholder="Instructor ID"
+                    min="1"
+                    required
+                >
+
+            </div>
+
+
+            <button class="add-btn" type="submit">
+
+                + Add Course
+
+            </button>
+
+        </form>
+
+    </section>
+
+
+    <!-- STUDENT ENROLLMENTS -->
+
+    <section class="section" id="enrollments">
+
+        <h2>👨‍🎓 Student Enrollments</h2>
+
+
+        <!-- SEARCH AND FILTER -->
+
+        <div class="table-controls">
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="🔍 Search student or course..."
+            >
+
+
+            <select id="statusFilter">
+
+                <option value="">All Status</option>
+
+                <option value="Active">Active</option>
+
+                <option value="Completed">Completed</option>
+
+                <option value="Pending">Pending</option>
+
+            </select>
+
+        </div>
+
+
+        <!-- ENROLLMENT TABLE -->
+
+        <div class="table-wrapper">
+
+            <table id="enrollmentTable">
+
+                <thead>
+
+                    <tr>
+
+                        <th>ID</th>
+
+                        <th>Student Name</th>
+
+                        <th>Course</th>
+
+                        <th>Status</th>
+
+                        <th>Progress</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    {% for item in enrollments %}
+
+                    <tr>
+
+                        <td>
+                            #{{ item.EnrollmentID }}
+                        </td>
+
+
+                        <td>
+                            <strong>
+                                {{ item.StudentName }}
+                            </strong>
+                        </td>
+
+
+                        <td>
+                            {{ item.CourseTitle }}
+                        </td>
+
+
+                        <td>
+
+                            <span class="status
+                                {% if item.Status == 'Completed' %}completed
+                                {% elif item.Status == 'Pending' %}pending
+                                {% endif %}">
+
+                                {{ item.Status }}
+
+                            </span>
+
+                        </td>
+
+
+                        <td>
+
+                            <div style="display:flex; align-items:center; gap:10px;">
+
+                                <div class="progress-container">
+
+                                    <progress
+                                        class="progress-bar"
+                                        value="{{ item.ProgressPercentage|float }}"
+                                        max="100">
+                                    </progress>
+
+                                </div>
+
+                                <small>
+                                    {{ item.ProgressPercentage }}%
+                                </small>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+
+                    {% else %}
+
+                    <tr>
+
+                        <td colspan="5" style="text-align:center;">
+
+                            No enrollments available.
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+
+            <p id="noResults">
+
+                No matching enrollments found.
+
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        © 2026 EduHub | Online Learning and Course Management System
+
+    </footer>
+
+</main>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+// SEARCH AND FILTER
+
+const searchInput =
+    document.getElementById("searchInput");
+
+const statusFilter =
+    document.getElementById("statusFilter");
+
+
+function filterEnrollments() {
+
+    const search =
+        searchInput.value.toLowerCase();
+
+    const status =
+        statusFilter.value.toLowerCase();
+
+
+    const rows = document.querySelectorAll(
+        "#enrollmentTable tbody tr"
+    );
+
+
+    let visibleCount = 0;
+
+
+    rows.forEach(row => {
+
+        if (row.cells.length < 5) return;
+
+
+        const student =
+            row.cells[1].textContent.toLowerCase();
+
+        const course =
+            row.cells[2].textContent.toLowerCase();
+
+        const rowStatus =
+            row.cells[3].textContent.trim().toLowerCase();
+
+
+        const matchesSearch =
+            student.includes(search) ||
+            course.includes(search);
+
+
+        const matchesStatus =
+            status === "" ||
+            rowStatus === status;
+
+
+        const show =
+            matchesSearch && matchesStatus;
+
+
+        row.style.display =
+            show ? "" : "none";
+
+
+        if (show) {
+            visibleCount++;
+        }
+
+    });
+
+
+    document.getElementById("noResults").style.display =
+        visibleCount === 0 ? "block" : "none";
+
+}
+
+
+// EVENT LISTENERS
+
+searchInput.addEventListener(
+    "input",
+    filterEnrollments
+);
+
+statusFilter.addEventListener(
+    "change",
+    filterEnrollments
+);
+
+</script>
+
+</body>
+</html>

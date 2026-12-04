@@ -1,6 +1,7 @@
 
 from flask import Flask, render_template, request, redirect, url_for
 import mysql.connector
+import os
 
 app = Flask(__name__)
 
@@ -8,8 +9,8 @@ app = Flask(__name__)
 def get_db_connection():
     return mysql.connector.connect(
         host="localhost",
-        user="root",
-        password=__import__("os").environ.get("MYSQL_PASSWORD", ""),
+        user="eduhub_app",
+        password=os.environ.get("MYSQL_PASSWORD"),
         database="EduHubDB"
     )
 
